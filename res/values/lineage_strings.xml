@@ -43,4 +43,8 @@
     <string name="firmware_spec_display_title">Display</string>
     <string name="firmware_spec_display_refresh_hz"><xliff:g id="hz" example="120">%1$d</xliff:g> Hz max</string>
     <string name="firmware_spec_copied">Copied <xliff:g id="label" example="Processor">%1$s</xliff:g></string>
+    <!-- Per-app volume -->
+    <string name="app_volume">App volume</string>
+    <string name="app_volume_title">Per-app volume control</string>
+    <string name="app_volume_summary">Show per-app volume button into volume dialog</string>
 </resources>
