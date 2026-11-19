@@ -249,4 +249,11 @@
                 android:targetPackage="com.google.attestation.verifier" />
     </Preference>
 
+    <Preference
+        android:order="320"
+        android:key="spoofing_settings"
+        android:title="@string/spoofing_title"
+        android:summary="@string/spoofing_summary"
+        android:fragment="com.android.settings.security.spoof.SpoofingSettings" />
+
 </PreferenceScreen>
