@@ -93,4 +93,10 @@
         android:title="@string/gesture_prevent_ringing_screen_title"
         android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
         settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
+
+    <lineageos.preference.LineageSecureSettingSwitchPreference
+        android:key="pocket_mode_enabled"
+        android:title="@string/pocket_mode_title"
+        android:summary="@string/pocket_mode_summary"
+        android:defaultValue="false" />
 </PreferenceScreen>
