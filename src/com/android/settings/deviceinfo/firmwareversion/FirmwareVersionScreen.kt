@@ -25,6 +25,7 @@ import com.android.settings.Settings.FirmwareVersionActivity
 import com.android.settings.contract.TAG_DEVICE_STATE_SCREEN
 import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.utils.makeLaunchIntent
+import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.PreferenceSummaryProvider
 import com.android.settingslib.metadata.ProvidePreferenceScreen
@@ -70,19 +71,35 @@ open class FirmwareVersionScreen : PreferenceScreenMixin, PreferenceSummaryProvi
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
-            +FirmwareVersionDetailPreference()
-            +LineageVersionDetailPreference()
-            +SecurityPatchLevelPreference()
-            +LineageVendorSecurityPatchLevelPreference()
-            +MainlineModuleVersionPreference()
-            +LineageMaintainerPreference()
-            +BasebandVersionPreference()
-            +KernelVersionPreference()
-            +LineageBuildDatePreference()
-            +SimpleBuildNumberPreference()
+            +FirmwareHeroPreference()
+            +DeviceSpecsPreference()
+            +PreferenceCategory(
+                key = KEY_SOFTWARE_CATEGORY,
+                purpose = R.string.firmware_software_category_purpose,
+                title = R.string.firmware_software_category_title,
+            ) += {
+                +FirmwareVersionDetailPreference()
+                +LineageVersionDetailPreference()
+                +SecurityPatchLevelPreference()
+                +LineageVendorSecurityPatchLevelPreference()
+                +MainlineModuleVersionPreference()
+                +LineageMaintainerPreference()
+            }
+            +PreferenceCategory(
+                key = KEY_BUILD_CATEGORY,
+                purpose = R.string.firmware_build_category_purpose,
+                title = R.string.firmware_build_category_title,
+            ) += {
+                +BasebandVersionPreference()
+                +KernelVersionPreference()
+                +LineageBuildDatePreference()
+                +SimpleBuildNumberPreference()
+            }
         }
 
     companion object {
         const val KEY = "firmware_version"
+        const val KEY_SOFTWARE_CATEGORY = "firmware_software_category"
+        const val KEY_BUILD_CATEGORY = "firmware_build_category"
     }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2025 The LineageOS Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="76dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- 12-lobe symmetric Material 3 Expressive scalloped badge -->
+    <path
+        android:fillColor="@color/settingslib_materialColorPrimary"
+        android:pathData="M93.3,55.0 Q99.0,50.0 93.3,45.0 Q86.7,40.2 89.6,34.4 Q92.4,25.5 85.4,23.2 Q76.9,23.1 76.8,14.6 Q74.5,7.6 65.6,10.4 Q59.8,13.3 55.0,6.7 Q50.0,1.0 45.0,6.7 Q40.2,13.3 34.4,10.4 Q25.5,7.6 23.2,14.6 Q23.1,23.1 14.6,23.2 Q7.6,25.5 10.4,34.4 Q13.3,40.2 6.7,45.0 Q1.0,50.0 6.7,55.0 Q13.3,59.8 10.4,65.6 Q7.6,74.5 14.6,76.8 Q23.1,76.9 23.2,85.4 Q25.5,92.4 34.4,89.6 Q40.2,86.7 45.0,93.3 Q50.0,99.0 55.0,93.3 Q59.8,86.7 65.6,89.6 Q74.5,92.4 76.8,85.4 Q76.9,76.9 85.4,76.8 Q92.4,74.5 89.6,65.6 Q86.7,59.8 93.3,55.0 Z" />
+</vector>

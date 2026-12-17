@@ -18,4 +18,29 @@
 
     <!-- Lineage Maintainer -->
     <string name="lineage_maintainer">Maintainer</string>
+
+    <!-- Android version Material 3 Expressive UI -->
+    <string name="firmware_hero_android_title">Android <xliff:g id="version" example="17">%1$s</xliff:g></string>
+    <string name="firmware_hero_lineage_version">LineageOS <xliff:g id="version" example="24.0">%1$s</xliff:g></string>
+    <string name="firmware_hero_purpose">Displays Android version and device identity.</string>
+    <string name="firmware_hardware_category_title">Hardware</string>
+    <string name="firmware_hardware_specs_purpose">Displays processor, memory, storage, battery, and display specifications read from the device.</string>
+    <string name="firmware_software_category_title">Software &amp; security</string>
+    <string name="firmware_software_category_purpose">Displays Android, LineageOS, security patch, and module update versions.</string>
+    <string name="firmware_build_category_title">System &amp; build</string>
+    <string name="firmware_build_category_purpose">Displays baseband, kernel, build date, and build number.</string>
+    <string name="firmware_spec_storage_title">Storage</string>
+    <string name="firmware_spec_storage_used"><xliff:g id="used" example="28 GB">%1$s</xliff:g> used</string>
+    <string name="firmware_spec_storage_free"><xliff:g id="free" example="36 GB">%1$s</xliff:g> free</string>
+    <string name="firmware_spec_cpu_title">Processor</string>
+    <string name="firmware_spec_cpu_cores"><xliff:g id="count" example="8">%1$d</xliff:g> cores</string>
+    <string name="firmware_spec_ram_title">Memory</string>
+    <string name="firmware_spec_ram_gb"><xliff:g id="size" example="4">%1$d</xliff:g> GB</string>
+    <string name="firmware_spec_ram_usable"><xliff:g id="size" example="3.7 GB">%1$s</xliff:g> usable</string>
+    <string name="firmware_spec_battery_title">Battery</string>
+    <string name="firmware_spec_battery_mah"><xliff:g id="capacity" example="4,000">%1$,d</xliff:g> mAh</string>
+    <string name="firmware_spec_battery_design_capacity">Design capacity</string>
+    <string name="firmware_spec_display_title">Display</string>
+    <string name="firmware_spec_display_refresh_hz"><xliff:g id="hz" example="120">%1$d</xliff:g> Hz max</string>
+    <string name="firmware_spec_copied">Copied <xliff:g id="label" example="Processor">%1$s</xliff:g></string>
 </resources>
