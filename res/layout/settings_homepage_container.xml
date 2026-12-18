@@ -58,7 +58,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <FrameLayout
+    <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -66,6 +66,7 @@
         android:background="@android:color/transparent"
         android:clipChildren="false"
         android:clipToPadding="false"
+        android:elevation="0dp"
         android:touchscreenBlocksFocus="false"
         android:keyboardNavigationCluster="false">
         <LinearLayout
@@ -84,5 +85,5 @@
             <include layout="@layout/search_bar"/>
 
         </LinearLayout>
-    </FrameLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
