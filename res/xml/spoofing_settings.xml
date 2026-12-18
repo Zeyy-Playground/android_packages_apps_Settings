@@ -60,9 +60,14 @@
             android:persistent="false" />
     </PreferenceCategory>
 
-    <Preference
-        android:key="spoofing_reset_defaults"
-        android:title="@string/spoofing_reset_defaults_title"
-        android:persistent="false" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="spoofing_reset_category">
+
+        <Preference
+            android:key="spoofing_reset_defaults"
+            android:title="@string/spoofing_reset_defaults_title"
+            android:persistent="false" />
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>
