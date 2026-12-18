@@ -14111,6 +14111,11 @@
     <!-- Wallet (formerly Cards and passes) summary [CHAR LIMIT=NONE] -->
     <string name="lockscreen_privacy_wallet_summary">Allow access to wallet from lock screen</string>
 
+    <!-- Hide Quick Settings on secure lock screen toggle title [CHAR LIMIT=60] -->
+    <string name="disable_qs_title">Hide QS in secure lockscreen</string>
+    <!-- Hide Quick Settings on secure lock screen toggle summary [CHAR LIMIT=NONE] -->
+    <string name="disable_qs_summary">Hides QS if device is locked. Does not disable notification shade</string>
+
     <!-- QR Code Scanner toggle name [CHAR LIMIT=60] -->
     <string name="lockscreen_privacy_qr_code_scanner_setting_toggle">Show QR code scanner</string>
     <!-- QR Code Scanner summary [CHAR LIMIT=NONE] -->
