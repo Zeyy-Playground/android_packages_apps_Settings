@@ -114,6 +114,13 @@
             android:fragment="com.android.settings.users.UserSettings"
             settings:controller="com.android.settings.users.MultiUserPreferenceController"/>
 
+        <Preference
+            android:key="spoofing_settings"
+            android:title="@string/spoofing_title"
+            android:summary="@string/spoofing_summary"
+            android:icon="@drawable/ic_privacy_shield_24dp"
+            android:fragment="com.android.settings.security.spoof.SpoofingSettings" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
