@@ -36,6 +36,8 @@ import com.android.settingslib.search.SearchIndexable;
 public class StatusBarSettings extends DashboardFragment {
     private static final String TAG = "StatusBarSettings";
     private static final String KEY_COMPACT_MEDIA_PLAYER = "qs_compact_media_player_mode";
+    private static final int DEFAULT_SHOW_VOLUME_SLIDER = 1;
+    private static final int DEFAULT_SHOW_RINGER_MODE = 1;
 
     @Override
     public int getMetricsCategory() {
@@ -55,14 +57,20 @@ public class StatusBarSettings extends DashboardFragment {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
+        bindSwitch(KEY_COMPACT_MEDIA_PLAYER);
+        bindSwitch(Settings.System.QS_SHOW_VOLUME_SLIDER);
+        bindSwitch(Settings.System.QS_SHOW_RINGER_MODE);
+    }
+
+    private void bindSwitch(String key) {
         ContentResolver cr = requireContext().getContentResolver();
-        SwitchPreferenceCompat compactMediaPlayer = findPreference(KEY_COMPACT_MEDIA_PLAYER);
-        if (compactMediaPlayer == null) return;
-        compactMediaPlayer.setPersistent(false);
-        compactMediaPlayer.setOnPreferenceChangeListener((preference, value) -> {
+        SwitchPreferenceCompat preference = findPreference(key);
+        if (preference == null) return;
+        preference.setPersistent(false);
+        preference.setOnPreferenceChangeListener((p, value) -> {
             Settings.System.putIntForUser(
                     cr,
-                    KEY_COMPACT_MEDIA_PLAYER,
+                    key,
                     Boolean.TRUE.equals(value) ? 1 : 0,
                     UserHandle.USER_CURRENT);
             return true;
@@ -72,13 +80,19 @@ public class StatusBarSettings extends DashboardFragment {
     @Override
     public void onResume() {
         super.onResume();
-        SwitchPreferenceCompat compactMediaPlayer = findPreference(KEY_COMPACT_MEDIA_PLAYER);
-        if (compactMediaPlayer == null) return;
-        compactMediaPlayer.setChecked(
+        bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        bindChecked(Settings.System.QS_SHOW_VOLUME_SLIDER, DEFAULT_SHOW_VOLUME_SLIDER);
+        bindChecked(Settings.System.QS_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
+    }
+
+    private void bindChecked(String key, int defaultValue) {
+        SwitchPreferenceCompat preference = findPreference(key);
+        if (preference == null) return;
+        preference.setChecked(
                 Settings.System.getIntForUser(
                         requireContext().getContentResolver(),
-                        KEY_COMPACT_MEDIA_PLAYER,
-                        0,
+                        key,
+                        defaultValue,
                         UserHandle.USER_CURRENT) != 0);
     }
 

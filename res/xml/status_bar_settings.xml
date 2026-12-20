@@ -31,4 +31,23 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="status_bar_volume_slider_category"
+        android:title="@string/status_bar_volume_slider_category">
+
+        <SwitchPreferenceCompat
+            android:key="qs_show_volume_slider"
+            android:title="@string/qs_show_volume_slider_title"
+            android:summary="@string/qs_show_volume_slider_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="qs_show_ringer_mode"
+            android:title="@string/qs_show_ringer_mode_title"
+            android:summary="@string/qs_show_ringer_mode_summary"
+            android:dependency="qs_show_volume_slider"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

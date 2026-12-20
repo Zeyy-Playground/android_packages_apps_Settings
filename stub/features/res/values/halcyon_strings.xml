@@ -103,8 +103,13 @@
     <string name="spoof_no_apps">No matching apps</string>
     <!-- Status bar -->
     <string name="status_bar_dashboard_title">Status bar</string>
-    <string name="status_bar_dashboard_summary">Status bar and media player</string>
+    <string name="status_bar_dashboard_summary">Status bar, media player and volume slider</string>
     <string name="status_bar_media_player_category">Media player</string>
     <string name="qs_compact_media_player_mode_title">Compact media player</string>
     <string name="qs_compact_media_player_mode_summary">Use a compact, artwork-tinted media card in the shade</string>
+    <string name="status_bar_volume_slider_category">Volume slider</string>
+    <string name="qs_show_volume_slider_title">Show volume slider</string>
+    <string name="qs_show_volume_slider_summary">Show the media volume slider below brightness in Quick Settings</string>
+    <string name="qs_show_ringer_mode_title">Show ringer mode button</string>
+    <string name="qs_show_ringer_mode_summary">Cycle between silent, vibrate and normal next to the volume slider</string>
 </resources>
