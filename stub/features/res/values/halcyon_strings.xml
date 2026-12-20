@@ -101,4 +101,10 @@
     <string name="spoof_show_system">Show system apps</string>
     <string name="spoof_filter">Filter</string>
     <string name="spoof_no_apps">No matching apps</string>
+    <!-- Status bar -->
+    <string name="status_bar_dashboard_title">Status bar</string>
+    <string name="status_bar_dashboard_summary">Status bar and media player</string>
+    <string name="status_bar_media_player_category">Media player</string>
+    <string name="qs_compact_media_player_mode_title">Compact media player</string>
+    <string name="qs_compact_media_player_mode_summary">Use a compact, artwork-tinted media card in the shade</string>
 </resources>

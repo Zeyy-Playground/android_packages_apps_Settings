@@ -121,6 +121,13 @@
             android:icon="@drawable/ic_privacy_shield_24dp"
             android:fragment="com.android.settings.security.spoof.SpoofingSettings" />
 
+        <Preference
+            android:key="status_bar_settings"
+            android:title="@string/status_bar_dashboard_title"
+            android:summary="@string/status_bar_dashboard_summary"
+            android:icon="@drawable/ic_settings_status_bar"
+            android:fragment="com.android.settings.system.StatusBarSettings" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
