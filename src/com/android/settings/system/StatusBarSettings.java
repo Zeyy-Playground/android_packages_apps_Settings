@@ -25,6 +25,7 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 
+import androidx.preference.ListPreference;
 import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.settings.R;
@@ -36,8 +37,14 @@ import com.android.settingslib.search.SearchIndexable;
 public class StatusBarSettings extends DashboardFragment {
     private static final String TAG = "StatusBarSettings";
     private static final String KEY_COMPACT_MEDIA_PLAYER = "qs_compact_media_player_mode";
-    private static final int DEFAULT_SHOW_VOLUME_SLIDER = 1;
+    private static final String KEY_VOLUME_SLIDER_MODE = Settings.System.QS_SHOW_VOLUME_SLIDER;
+    private static final String KEY_VOLUME_SLIDER_POSITION =
+            Settings.System.QS_VOLUME_SLIDER_POSITION;
+    private static final String KEY_SHOW_RINGER_MODE = Settings.System.QS_SHOW_RINGER_MODE;
+    private static final int DEFAULT_VOLUME_SLIDER_MODE = 1;
+    private static final int DEFAULT_VOLUME_SLIDER_POSITION = 0;
     private static final int DEFAULT_SHOW_RINGER_MODE = 1;
+    private static final int VOLUME_SLIDER_MODE_NEVER = 0;
 
     @Override
     public int getMetricsCategory() {
@@ -58,8 +65,9 @@ public class StatusBarSettings extends DashboardFragment {
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
         bindSwitch(KEY_COMPACT_MEDIA_PLAYER);
-        bindSwitch(Settings.System.QS_SHOW_VOLUME_SLIDER);
-        bindSwitch(Settings.System.QS_SHOW_RINGER_MODE);
+        bindList(KEY_VOLUME_SLIDER_MODE);
+        bindList(KEY_VOLUME_SLIDER_POSITION);
+        bindSwitch(KEY_SHOW_RINGER_MODE);
     }
 
     private void bindSwitch(String key) {
@@ -77,12 +85,36 @@ public class StatusBarSettings extends DashboardFragment {
         });
     }
 
+    private void bindList(String key) {
+        ContentResolver cr = requireContext().getContentResolver();
+        ListPreference preference = findPreference(key);
+        if (preference == null) return;
+        preference.setPersistent(false);
+        preference.setOnPreferenceChangeListener((p, value) -> {
+            String stringValue = String.valueOf(value);
+            int intValue;
+            try {
+                intValue = Integer.parseInt(stringValue);
+            } catch (NumberFormatException e) {
+                return false;
+            }
+            Settings.System.putIntForUser(cr, key, intValue, UserHandle.USER_CURRENT);
+            updateListSummary(preference, stringValue);
+            if (KEY_VOLUME_SLIDER_MODE.equals(key)) {
+                updateRingerEnabled(intValue);
+            }
+            return true;
+        });
+    }
+
     @Override
     public void onResume() {
         super.onResume();
         bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
-        bindChecked(Settings.System.QS_SHOW_VOLUME_SLIDER, DEFAULT_SHOW_VOLUME_SLIDER);
-        bindChecked(Settings.System.QS_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
+        int volumeMode = bindListValue(KEY_VOLUME_SLIDER_MODE, DEFAULT_VOLUME_SLIDER_MODE);
+        bindListValue(KEY_VOLUME_SLIDER_POSITION, DEFAULT_VOLUME_SLIDER_POSITION);
+        bindChecked(KEY_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
+        updateRingerEnabled(volumeMode);
     }
 
     private void bindChecked(String key, int defaultValue) {
@@ -94,6 +126,34 @@ public class StatusBarSettings extends DashboardFragment {
                         key,
                         defaultValue,
                         UserHandle.USER_CURRENT) != 0);
+    }
+
+    private int bindListValue(String key, int defaultValue) {
+        ListPreference preference = findPreference(key);
+        int value = Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                key,
+                defaultValue,
+                UserHandle.USER_CURRENT);
+        if (preference != null) {
+            preference.setValue(String.valueOf(value));
+            updateListSummary(preference, String.valueOf(value));
+        }
+        return value;
+    }
+
+    private void updateListSummary(ListPreference preference, String value) {
+        int index = preference.findIndexOfValue(value);
+        if (index >= 0) {
+            preference.setSummary(preference.getEntries()[index]);
+        }
+    }
+
+    private void updateRingerEnabled(int volumeMode) {
+        SwitchPreferenceCompat ringer = findPreference(KEY_SHOW_RINGER_MODE);
+        if (ringer != null) {
+            ringer.setEnabled(volumeMode != VOLUME_SLIDER_MODE_NEVER);
+        }
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
