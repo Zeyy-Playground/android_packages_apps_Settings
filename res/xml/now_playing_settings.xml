@@ -20,7 +20,7 @@
     android:title="@string/now_playing_title">
 
     <com.android.settingslib.widget.MainSwitchPreference
-        android:key="shinkai_now_playing_enabled"
+        android:key="now_playing_enabled"
         android:title="@string/now_playing_main_switch_title" />
 
     <SwitchPreferenceCompat

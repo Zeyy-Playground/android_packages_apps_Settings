@@ -55,7 +55,7 @@ public class NowPlayingSettings extends DashboardFragment
             "com.android.systemui.nowplaying.ACTION_RECOGNIZE";
     private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
 
-    private static final String KEY_ENABLED = "shinkai_now_playing_enabled";
+    private static final String KEY_ENABLED = "now_playing_enabled";
     private static final String KEY_LOCKSCREEN_BUTTON = "now_playing_lockscreen_button";
     private static final String KEY_AUTO_DETECT = "now_playing_auto_detect";
     private static final String KEY_IDENTIFY_NOW = "now_playing_identify_now";
