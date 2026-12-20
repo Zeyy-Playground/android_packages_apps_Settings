@@ -35,6 +35,12 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/homepage_title"
+                style="@style/HomepageTitleText"
+                android:layout_marginTop="@dimen/settingslib_expressive_space_small4"
+                android:text="@string/settings_label" />
+
             <FrameLayout
                 android:id="@+id/suggestion_content"
                 android:layout_width="match_parent"
