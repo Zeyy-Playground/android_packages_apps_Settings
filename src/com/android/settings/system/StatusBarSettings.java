@@ -37,10 +37,9 @@ import com.android.settingslib.search.SearchIndexable;
 public class StatusBarSettings extends DashboardFragment {
     private static final String TAG = "StatusBarSettings";
     private static final String KEY_COMPACT_MEDIA_PLAYER = "qs_compact_media_player_mode";
-    private static final String KEY_VOLUME_SLIDER_MODE = Settings.System.QS_SHOW_VOLUME_SLIDER;
-    private static final String KEY_VOLUME_SLIDER_POSITION =
-            Settings.System.QS_VOLUME_SLIDER_POSITION;
-    private static final String KEY_SHOW_RINGER_MODE = Settings.System.QS_SHOW_RINGER_MODE;
+    private static final String KEY_VOLUME_SLIDER_MODE = "qs_show_volume_slider";
+    private static final String KEY_VOLUME_SLIDER_POSITION = "qs_volume_slider_position";
+    private static final String KEY_SHOW_RINGER_MODE = "qs_show_ringer_mode";
     private static final int DEFAULT_VOLUME_SLIDER_MODE = 1;
     private static final int DEFAULT_VOLUME_SLIDER_POSITION = 0;
     private static final int DEFAULT_SHOW_RINGER_MODE = 1;
