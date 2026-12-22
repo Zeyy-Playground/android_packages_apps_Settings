@@ -16,15 +16,24 @@
 
 package com.android.settings.notification;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.provider.Settings;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
+import androidx.preference.Preference;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 
 public class NowPlayingPreferenceController extends BasePreferenceController {
+
+    private static final String NOW_PLAYING_PACKAGE =
+            "com.google.android.apps.pixel.nowplaying";
+    private static final String NOW_PLAYING_ACTIVITY =
+            "com.google.android.apps.pixel.nowplaying.mainscreen.NowPlayingMainActivity";
 
     public NowPlayingPreferenceController(@NonNull Context context, @NonNull String key) {
         super(context, key);
@@ -33,6 +42,21 @@ public class NowPlayingPreferenceController extends BasePreferenceController {
     @Override
     public int getAvailabilityStatus() {
         return AVAILABLE;
+    }
+
+    @Override
+    public boolean handlePreferenceTreeClick(Preference preference) {
+        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
+            return super.handlePreferenceTreeClick(preference);
+        }
+        final Intent intent = new Intent()
+                .setClassName(NOW_PLAYING_PACKAGE, NOW_PLAYING_ACTIVITY);
+        try {
+            mContext.startActivity(intent);
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return super.handlePreferenceTreeClick(preference);
+        }
     }
 
     @Override
