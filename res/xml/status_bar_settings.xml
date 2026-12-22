@@ -59,4 +59,24 @@
 
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="status_bar_data_usage_category"
+        android:title="@string/status_bar_data_usage_category">
+
+        <SwitchPreferenceCompat
+            android:key="qs_show_data_usage_tile"
+            android:title="@string/qs_show_data_usage_tile_title"
+            android:summary="@string/qs_show_data_usage_tile_summary"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="qs_data_usage_cycle"
+            android:title="@string/qs_data_usage_cycle_title"
+            android:entries="@array/qs_data_usage_cycle_entries"
+            android:entryValues="@array/qs_data_usage_cycle_values"
+            android:defaultValue="0"
+            android:persistent="false" />
+
+    </PreferenceCategory>
+
 </PreferenceScreen>

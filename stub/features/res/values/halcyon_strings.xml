@@ -103,7 +103,7 @@
     <string name="spoof_no_apps">No matching apps</string>
     <!-- Quick settings -->
     <string name="status_bar_dashboard_title">Quick settings</string>
-    <string name="status_bar_dashboard_summary">Media player and volume slider</string>
+    <string name="status_bar_dashboard_summary">Media player, volume slider and data usage</string>
     <string name="status_bar_media_player_category">Media player</string>
     <string name="qs_compact_media_player_mode_title">Compact media player</string>
     <string name="qs_compact_media_player_mode_summary">Use a compact, artwork-tinted media card in the shade</string>
@@ -130,4 +130,18 @@
     </string-array>
     <string name="qs_show_ringer_mode_title">Show ringer mode button</string>
     <string name="qs_show_ringer_mode_summary">Cycle between silent, vibrate and normal next to the volume slider</string>
+    <string name="status_bar_data_usage_category">Data usage</string>
+    <string name="qs_show_data_usage_tile_title">Show data usage</string>
+    <string name="qs_show_data_usage_tile_summary">Show Wi-Fi and mobile data usage in their Quick Settings tiles</string>
+    <string name="qs_data_usage_cycle_title">Reset cycle</string>
+    <string-array name="qs_data_usage_cycle_entries">
+        <item>1 day</item>
+        <item>2 days</item>
+        <item>1 month</item>
+    </string-array>
+    <string-array name="qs_data_usage_cycle_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>

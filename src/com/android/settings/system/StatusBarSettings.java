@@ -4,6 +4,10 @@
  * Compact media player toggle key adapted from Evolution-X's "Evolver: Bring in features from
  * rising [SQUASH]" by minaripenguin <minaripenguin@users.noreply.github.com>.
  *
+ * Data usage reset cycle controls adapted from Lunaris-AOSP's "base/Settings: Add support for
+ * daily and weekly data usage cycles" by Ido Ben-Hur <idoybh2@gmail.com>, Pranav Vashi
+ * <neobuddy89@gmail.com> and Ghosuto <clash.raja10@gmail.com>.
+ *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -40,9 +44,13 @@ public class StatusBarSettings extends DashboardFragment {
     private static final String KEY_VOLUME_SLIDER_MODE = "qs_show_volume_slider";
     private static final String KEY_VOLUME_SLIDER_POSITION = "qs_volume_slider_position";
     private static final String KEY_SHOW_RINGER_MODE = "qs_show_ringer_mode";
+    private static final String KEY_SHOW_DATA_USAGE = "qs_show_data_usage_tile";
+    private static final String KEY_DATA_USAGE_CYCLE = "qs_data_usage_cycle";
     private static final int DEFAULT_VOLUME_SLIDER_MODE = 1;
     private static final int DEFAULT_VOLUME_SLIDER_POSITION = 0;
     private static final int DEFAULT_SHOW_RINGER_MODE = 1;
+    private static final int DEFAULT_SHOW_DATA_USAGE = 1;
+    private static final int DEFAULT_DATA_USAGE_CYCLE = 0;
     private static final int VOLUME_SLIDER_MODE_NEVER = 0;
 
     @Override
@@ -67,6 +75,8 @@ public class StatusBarSettings extends DashboardFragment {
         bindList(KEY_VOLUME_SLIDER_MODE);
         bindList(KEY_VOLUME_SLIDER_POSITION);
         bindSwitch(KEY_SHOW_RINGER_MODE);
+        bindSwitch(KEY_SHOW_DATA_USAGE);
+        bindList(KEY_DATA_USAGE_CYCLE);
     }
 
     private void bindSwitch(String key) {
@@ -80,6 +90,9 @@ public class StatusBarSettings extends DashboardFragment {
                     key,
                     Boolean.TRUE.equals(value) ? 1 : 0,
                     UserHandle.USER_CURRENT);
+            if (KEY_SHOW_DATA_USAGE.equals(key)) {
+                updateDataUsageCycleEnabled();
+            }
             return true;
         });
     }
@@ -113,7 +126,10 @@ public class StatusBarSettings extends DashboardFragment {
         int volumeMode = bindListValue(KEY_VOLUME_SLIDER_MODE, DEFAULT_VOLUME_SLIDER_MODE);
         bindListValue(KEY_VOLUME_SLIDER_POSITION, DEFAULT_VOLUME_SLIDER_POSITION);
         bindChecked(KEY_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
+        bindChecked(KEY_SHOW_DATA_USAGE, DEFAULT_SHOW_DATA_USAGE);
+        bindListValue(KEY_DATA_USAGE_CYCLE, DEFAULT_DATA_USAGE_CYCLE);
         updateRingerEnabled(volumeMode);
+        updateDataUsageCycleEnabled();
     }
 
     private void bindChecked(String key, int defaultValue) {
@@ -153,6 +169,17 @@ public class StatusBarSettings extends DashboardFragment {
         if (ringer != null) {
             ringer.setEnabled(volumeMode != VOLUME_SLIDER_MODE_NEVER);
         }
+    }
+
+    private void updateDataUsageCycleEnabled() {
+        ListPreference cycle = findPreference(KEY_DATA_USAGE_CYCLE);
+        if (cycle == null) return;
+        boolean showDataUsage = Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                KEY_SHOW_DATA_USAGE,
+                DEFAULT_SHOW_DATA_USAGE,
+                UserHandle.USER_CURRENT) != 0;
+        cycle.setEnabled(showDataUsage);
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
