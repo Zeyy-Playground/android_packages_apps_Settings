@@ -31,7 +31,7 @@ import com.android.settings.core.BasePreferenceController;
 public class GameSpaceController extends BasePreferenceController {
 
     private static final String GAME_PACKAGE = "io.chaldeaprjkt.gamespace";
-    private static final String GAME_SETTINGS = "io.chaldeaprjkt.gamespace.settings.SettingsActivity";
+    private static final String GAME_LIBRARY = "io.chaldeaprjkt.gamespace.library.LibraryActivity";
 
     private final PackageManager mPackageManager;
 
@@ -42,7 +42,7 @@ public class GameSpaceController extends BasePreferenceController {
 
     private Intent settingsIntent() {
         Intent intent = new Intent();
-        ComponentName component = new ComponentName(GAME_PACKAGE, GAME_SETTINGS);
+        ComponentName component = new ComponentName(GAME_PACKAGE, GAME_LIBRARY);
         intent.setComponent(component);
         return intent;
     }
