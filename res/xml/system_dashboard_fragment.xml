@@ -165,6 +165,7 @@
             android:key="weather_settings"
             android:title="@string/weather_settings_title"
             android:summary="@string/weather_settings_summary"
+            android:icon="@drawable/ic_settings_weather"
             settings:controller="com.android.settings.system.WeatherSettingsController" />
 
     </PreferenceCategory>
