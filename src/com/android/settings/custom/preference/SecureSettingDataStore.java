@@ -38,7 +38,7 @@ final class SecureSettingDataStore extends PreferenceDataStore {
     }
 
     @Override
-    public void setBoolean(String key, boolean value) {
+    public void putBoolean(String key, boolean value) {
         Settings.Secure.putInt(mContext.getContentResolver(), key, value ? 1 : 0);
     }
 }
