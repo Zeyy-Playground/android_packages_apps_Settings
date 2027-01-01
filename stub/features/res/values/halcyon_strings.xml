@@ -101,9 +101,38 @@
     <string name="spoof_show_system">Show system apps</string>
     <string name="spoof_filter">Filter</string>
     <string name="spoof_no_apps">No matching apps</string>
+    <!-- Brightness -->
+    <string name="status_bar_brightness_category">Brightness</string>
+    <string name="status_bar_brightness_slider_title">Brightness slider</string>
+    <string name="status_bar_brightness_slider_auto_title">Auto brightness</string>
+    <string name="status_bar_brightness_slider_auto_summary">Show toggle for adaptive brightness near the slider</string>
+    <string name="status_bar_brightness_slider_show_never">Never show</string>
+    <string name="status_bar_brightness_slider_show_expanded">Show when expanded</string>
+    <string name="status_bar_brightness_slider_show_always">Show always</string>
+    <string name="status_bar_brightness_slider_position_title">Brightness slider position</string>
+    <string name="status_bar_brightness_slider_position_top">Top</string>
+    <string name="status_bar_brightness_slider_position_bottom">Bottom</string>
+    <string-array name="status_bar_brightness_slider_entries">
+        <item>@string/status_bar_brightness_slider_show_never</item>
+        <item>@string/status_bar_brightness_slider_show_expanded</item>
+        <item>@string/status_bar_brightness_slider_show_always</item>
+    </string-array>
+    <string-array name="status_bar_brightness_slider_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="status_bar_brightness_slider_position_entries">
+        <item>@string/status_bar_brightness_slider_position_top</item>
+        <item>@string/status_bar_brightness_slider_position_bottom</item>
+    </string-array>
+    <string-array name="status_bar_brightness_slider_position_values">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
     <!-- Quick settings -->
     <string name="status_bar_dashboard_title">Quick settings</string>
-    <string name="status_bar_dashboard_summary">Media player, volume slider and data usage</string>
+    <string name="status_bar_dashboard_summary">Brightness, media player, volume slider and data usage</string>
     <string name="status_bar_media_player_category">Media player</string>
     <string name="qs_media_player_mode_title">QS media player</string>
     <string name="qs_media_player_mode_summary">Show the media player next to Quick Settings tiles</string>

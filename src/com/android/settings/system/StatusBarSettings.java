@@ -37,9 +37,15 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import lineageos.preference.LineageSecureSettingListPreference;
+import lineageos.preference.LineageSecureSettingSwitchPreference;
+
 @SearchIndexable
 public class StatusBarSettings extends DashboardFragment {
     private static final String TAG = "StatusBarSettings";
+    private static final String KEY_QS_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
+    private static final String KEY_QS_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
+    private static final String KEY_QS_SHOW_AUTO_BRIGHTNESS = "qs_show_auto_brightness";
     private static final String KEY_QS_MEDIA_PLAYER = "qs_media_player_mode";
     private static final String KEY_COMPACT_MEDIA_PLAYER = "qs_compact_media_player_mode";
     private static final String KEY_VOLUME_SLIDER_MODE = "qs_show_volume_slider";
@@ -53,6 +59,10 @@ public class StatusBarSettings extends DashboardFragment {
     private static final int DEFAULT_SHOW_DATA_USAGE = 1;
     private static final int DEFAULT_DATA_USAGE_CYCLE = 0;
     private static final int VOLUME_SLIDER_MODE_NEVER = 0;
+    private static final int QS_BRIGHTNESS_SLIDER_HIDDEN = 0;
+
+    private LineageSecureSettingListPreference mQsBrightnessSliderPosition;
+    private LineageSecureSettingSwitchPreference mQsShowAutoBrightness;
 
     @Override
     public int getMetricsCategory() {
@@ -79,6 +89,19 @@ public class StatusBarSettings extends DashboardFragment {
         bindSwitch(KEY_SHOW_RINGER_MODE);
         bindSwitch(KEY_SHOW_DATA_USAGE);
         bindList(KEY_DATA_USAGE_CYCLE);
+
+        mQsBrightnessSliderPosition = findPreference(KEY_QS_BRIGHTNESS_SLIDER_POSITION);
+        mQsShowAutoBrightness = findPreference(KEY_QS_SHOW_AUTO_BRIGHTNESS);
+        LineageSecureSettingListPreference showBrightnessSlider =
+                findPreference(KEY_QS_SHOW_BRIGHTNESS_SLIDER);
+        if (showBrightnessSlider != null) {
+            showBrightnessSlider.setOnPreferenceChangeListener((preference, newValue) -> {
+                enableQuickSettingsBrightnessSliderDependents(
+                        Integer.parseInt((String) newValue));
+                return true;
+            });
+            enableQuickSettingsBrightnessSliderDependents(showBrightnessSlider.getIntValue(1));
+        }
     }
 
     private void bindSwitch(String key) {
@@ -214,6 +237,16 @@ public class StatusBarSettings extends DashboardFragment {
                 DEFAULT_SHOW_DATA_USAGE,
                 UserHandle.USER_CURRENT) != 0;
         cycle.setEnabled(showDataUsage);
+    }
+
+    private void enableQuickSettingsBrightnessSliderDependents(int showBrightnessSlider) {
+        boolean enabled = showBrightnessSlider != QS_BRIGHTNESS_SLIDER_HIDDEN;
+        if (mQsBrightnessSliderPosition != null) {
+            mQsBrightnessSliderPosition.setEnabled(enabled);
+        }
+        if (mQsShowAutoBrightness != null) {
+            mQsShowAutoBrightness.setEnabled(enabled);
+        }
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
