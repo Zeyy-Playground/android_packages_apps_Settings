@@ -145,8 +145,16 @@ public class StatusBarSettings extends DashboardFragment {
     @Override
     public void onResume() {
         super.onResume();
-        bindChecked(KEY_QS_MEDIA_PLAYER, 0);
-        bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        boolean qsMediaPlayer = bindChecked(KEY_QS_MEDIA_PLAYER, 0);
+        boolean compactMediaPlayer = bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        if (qsMediaPlayer && compactMediaPlayer) {
+            Settings.System.putIntForUser(
+                    requireContext().getContentResolver(),
+                    KEY_COMPACT_MEDIA_PLAYER,
+                    0,
+                    UserHandle.USER_CURRENT);
+            bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        }
         int volumeMode = bindListValue(KEY_VOLUME_SLIDER_MODE, DEFAULT_VOLUME_SLIDER_MODE);
         bindListValue(KEY_VOLUME_SLIDER_POSITION, DEFAULT_VOLUME_SLIDER_POSITION);
         bindChecked(KEY_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
@@ -156,15 +164,17 @@ public class StatusBarSettings extends DashboardFragment {
         updateDataUsageCycleEnabled();
     }
 
-    private void bindChecked(String key, int defaultValue) {
+    private boolean bindChecked(String key, int defaultValue) {
         SwitchPreferenceCompat preference = findPreference(key);
-        if (preference == null) return;
-        preference.setChecked(
-                Settings.System.getIntForUser(
-                        requireContext().getContentResolver(),
-                        key,
-                        defaultValue,
-                        UserHandle.USER_CURRENT) != 0);
+        boolean checked = Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                key,
+                defaultValue,
+                UserHandle.USER_CURRENT) != 0;
+        if (preference != null) {
+            preference.setChecked(checked);
+        }
+        return checked;
     }
 
     private int bindListValue(String key, int defaultValue) {
