@@ -24,6 +24,12 @@
         android:title="@string/status_bar_media_player_category">
 
         <SwitchPreferenceCompat
+            android:key="qs_media_player_mode"
+            android:title="@string/qs_media_player_mode_title"
+            android:summary="@string/qs_media_player_mode_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
             android:key="qs_compact_media_player_mode"
             android:title="@string/qs_compact_media_player_mode_title"
             android:summary="@string/qs_compact_media_player_mode_summary"
