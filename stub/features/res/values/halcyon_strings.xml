@@ -105,6 +105,8 @@
     <string name="status_bar_dashboard_title">Quick settings</string>
     <string name="status_bar_dashboard_summary">Media player, volume slider and data usage</string>
     <string name="status_bar_media_player_category">Media player</string>
+    <string name="qs_media_player_mode_title">QS media player</string>
+    <string name="qs_media_player_mode_summary">Show the media player next to Quick Settings tiles</string>
     <string name="qs_compact_media_player_mode_title">Compact media player</string>
     <string name="qs_compact_media_player_mode_summary">Use a compact, artwork-tinted media card in the shade</string>
     <string name="status_bar_volume_slider_category">Volume slider</string>

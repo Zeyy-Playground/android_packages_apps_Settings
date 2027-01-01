@@ -40,6 +40,7 @@ import com.android.settingslib.search.SearchIndexable;
 @SearchIndexable
 public class StatusBarSettings extends DashboardFragment {
     private static final String TAG = "StatusBarSettings";
+    private static final String KEY_QS_MEDIA_PLAYER = "qs_media_player_mode";
     private static final String KEY_COMPACT_MEDIA_PLAYER = "qs_compact_media_player_mode";
     private static final String KEY_VOLUME_SLIDER_MODE = "qs_show_volume_slider";
     private static final String KEY_VOLUME_SLIDER_POSITION = "qs_volume_slider_position";
@@ -71,6 +72,7 @@ public class StatusBarSettings extends DashboardFragment {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
+        bindSwitch(KEY_QS_MEDIA_PLAYER);
         bindSwitch(KEY_COMPACT_MEDIA_PLAYER);
         bindList(KEY_VOLUME_SLIDER_MODE);
         bindList(KEY_VOLUME_SLIDER_POSITION);
@@ -85,16 +87,37 @@ public class StatusBarSettings extends DashboardFragment {
         if (preference == null) return;
         preference.setPersistent(false);
         preference.setOnPreferenceChangeListener((p, value) -> {
+            boolean enabled = Boolean.TRUE.equals(value);
             Settings.System.putIntForUser(
                     cr,
                     key,
-                    Boolean.TRUE.equals(value) ? 1 : 0,
+                    enabled ? 1 : 0,
                     UserHandle.USER_CURRENT);
+            if (KEY_QS_MEDIA_PLAYER.equals(key) || KEY_COMPACT_MEDIA_PLAYER.equals(key)) {
+                updateMediaPlayerMode(key, enabled);
+            }
             if (KEY_SHOW_DATA_USAGE.equals(key)) {
                 updateDataUsageCycleEnabled();
             }
             return true;
         });
+    }
+
+    private void updateMediaPlayerMode(String key, boolean enabled) {
+        String otherKey = KEY_QS_MEDIA_PLAYER.equals(key)
+                ? KEY_COMPACT_MEDIA_PLAYER
+                : KEY_QS_MEDIA_PLAYER;
+        if (enabled) {
+            Settings.System.putIntForUser(
+                    requireContext().getContentResolver(),
+                    otherKey,
+                    0,
+                    UserHandle.USER_CURRENT);
+            SwitchPreferenceCompat other = findPreference(otherKey);
+            if (other != null) {
+                other.setChecked(false);
+            }
+        }
     }
 
     private void bindList(String key) {
@@ -122,7 +145,16 @@ public class StatusBarSettings extends DashboardFragment {
     @Override
     public void onResume() {
         super.onResume();
-        bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        boolean qsMediaPlayer = bindChecked(KEY_QS_MEDIA_PLAYER, 0);
+        boolean compactMediaPlayer = bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        if (qsMediaPlayer && compactMediaPlayer) {
+            Settings.System.putIntForUser(
+                    requireContext().getContentResolver(),
+                    KEY_COMPACT_MEDIA_PLAYER,
+                    0,
+                    UserHandle.USER_CURRENT);
+            bindChecked(KEY_COMPACT_MEDIA_PLAYER, 0);
+        }
         int volumeMode = bindListValue(KEY_VOLUME_SLIDER_MODE, DEFAULT_VOLUME_SLIDER_MODE);
         bindListValue(KEY_VOLUME_SLIDER_POSITION, DEFAULT_VOLUME_SLIDER_POSITION);
         bindChecked(KEY_SHOW_RINGER_MODE, DEFAULT_SHOW_RINGER_MODE);
@@ -132,15 +164,17 @@ public class StatusBarSettings extends DashboardFragment {
         updateDataUsageCycleEnabled();
     }
 
-    private void bindChecked(String key, int defaultValue) {
+    private boolean bindChecked(String key, int defaultValue) {
         SwitchPreferenceCompat preference = findPreference(key);
-        if (preference == null) return;
-        preference.setChecked(
-                Settings.System.getIntForUser(
-                        requireContext().getContentResolver(),
-                        key,
-                        defaultValue,
-                        UserHandle.USER_CURRENT) != 0);
+        boolean checked = Settings.System.getIntForUser(
+                requireContext().getContentResolver(),
+                key,
+                defaultValue,
+                UserHandle.USER_CURRENT) != 0;
+        if (preference != null) {
+            preference.setChecked(checked);
+        }
+        return checked;
     }
 
     private int bindListValue(String key, int defaultValue) {
