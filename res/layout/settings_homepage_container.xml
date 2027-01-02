@@ -64,32 +64,22 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/app_bar"
+    <!-- Not an AppBarLayout on purpose: it casts a rectangular shadow around its bounds,
+         which shows up behind the floating search pill. -->
+    <LinearLayout
+        android:id="@+id/app_bar_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@android:color/transparent"
+        android:orientation="horizontal"
         android:clipChildren="false"
         android:clipToPadding="false"
-        android:elevation="0dp"
-        android:touchscreenBlocksFocus="false"
-        android:keyboardNavigationCluster="false">
-        <LinearLayout
-            android:id="@+id/app_bar_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:paddingTop="@dimen/settingslib_expressive_space_extrasmall4"
-            android:paddingBottom="@dimen/search_bar_floating_bottom_margin"
-            android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-            android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-            android:background="@android:color/transparent">
+        android:paddingTop="@dimen/settingslib_expressive_space_extrasmall4"
+        android:paddingBottom="@dimen/search_bar_floating_bottom_margin"
+        android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+        android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
 
-            <include layout="@layout/search_bar"/>
+        <include layout="@layout/search_bar"/>
 
-        </LinearLayout>
-    </com.google.android.material.appbar.AppBarLayout>
+    </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
