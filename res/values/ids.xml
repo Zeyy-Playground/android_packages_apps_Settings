@@ -62,4 +62,7 @@
     <item type="id" name="display_block_selection_marker" />
 
     <item type="id" name="satellite_prompt_notification_id" />
+
+    <!-- Looked up from code; used to be declared by the homepage AppBarLayout. -->
+    <item type="id" name="app_bar" />
 </resources>
