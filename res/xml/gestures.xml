@@ -94,7 +94,7 @@
         android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
         settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
 
-    <lineageos.preference.LineageSecureSettingSwitchPreference
+    <lineageos.preference.SecureSettingSwitchPreference
         android:key="pocket_mode_enabled"
         android:title="@string/pocket_mode_title"
         android:summary="@string/pocket_mode_summary"
